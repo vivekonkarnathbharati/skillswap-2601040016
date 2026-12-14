@@ -33,7 +33,14 @@ const table = (headers, rows) =>
     .join('')}</tbody></table></div>`;
 
 function recommendationsHTML(state) {
-  const cats = [...new Set(state.bookings.filter((b) => b.l === state.me).map((b) => getOffer(state, b.o).cat))];
+  const cats = [
+    ...new Set(
+      state.bookings
+        .filter((b) => b.l === state.me)
+        .map((b) => getOffer(state, b.o)?.cat)
+        .filter(Boolean),
+    ),
+  ];
   if (!cats.length) return '';
   const recs = state.offers
     .filter((o) => o.m !== state.me && getOpenSlots(o).length > 0 && cats.includes(o.cat))

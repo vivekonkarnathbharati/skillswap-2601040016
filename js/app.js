@@ -129,16 +129,18 @@ function exportCSV() {
     .concat(rows.map((l) => [`"${formatTime(l.t)}"`, l.type, l.amt, l.b, `"${l.n.replace(/"/g, '""')}"`, l.after].join(',')))
     .join('\n');
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.href = url;
   a.download = `skillswap-ledger-${state.me}.csv`;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast('Ledger exported as CSV.', true);
 }
 
 function handleAction(act, d, trigger) {
   if (act === 'tog') { expanded.has(d.o) ? expanded.delete(d.o) : expanded.add(d.o); renderList(); return; }
   if (act === 'cat') { filters.cat = d.cat; render(); return; }
-  if (act === 'focus') { filters.q = d.o; render(); return; }
+  if (act === 'focus') { filters = { q: d.o, cat: '', lvl: '', sort: filters.sort }; render(); return; }
   if (act === 'csv') { exportCSV(); return; }
   if (act === 'theme') { applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); return; }
   if (act === 'close') { closeModal(); return; }

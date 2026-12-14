@@ -106,6 +106,7 @@ export function seedState(now = Date.now()) {
   addSeedBooking(0, 1, addPastSlot(0, -2));
   addSeedBooking(4, 3, addPastSlot(4, -1));
   addSeedBooking(11, 4, offers[11].slots[0]);
+  addPastSlot(6, -3); // Free past slot on French Pronunciation to demo past-slot block
 
   return {
     members,
