@@ -81,14 +81,14 @@
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 20px;
-      min-height: 62px;
+      padding: 0 18px;
+      min-height: 60px;
       display: flex;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 12px;
+      flex-wrap: nowrap;
     }
     .brand {
       display: flex;
@@ -168,11 +168,16 @@
       font: inherit;
       font-size: 13px;
       font-weight: 600;
-      padding: 3px 4px;
+      padding: 3px 18px 3px 4px;
       margin: 0;
       width: auto;
       cursor: pointer;
       outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 2px center;
     }
     .avatar {
       width: 28px;
@@ -589,9 +594,9 @@
     }
     dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(2px); }
 
-    @media (max-width: 860px) {
+    @media (max-width: 1020px) {
+      .topbar-inner { flex-wrap: wrap; padding: 10px 14px; gap: 10px; }
       .toolbar { grid-template-columns: 1fr; }
-      .topbar-inner { padding: 10px 14px; gap: 10px; }
       .hdr-controls { width: 100%; justify-content: space-between; }
     }
     @media (prefers-reduced-motion: reduce) { #toast, .offer-card { transition: none; } }
