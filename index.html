@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkillSwap · 2601040016</title>
+  <style>
+    :root {
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --primary-soft: #ccfbf1;
+      --primary-text: #ffffff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 4px 12px rgba(15, 23, 42, .04);
+      --radius: 12px;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1116;
+      --surface: #131c24;
+      --surface-2: #19242e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263442;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-soft: #134e4a;
+      --primary-text: #042f2e;
+      --ok: #4ade80;
+      --ok-bg: #052e16;
+      --err: #f87171;
+      --err-bg: #450a0a;
+      --warn: #fbbf24;
+      --warn-bg: #451a03;
+      --shadow: 0 1px 3px rgba(0, 0, 0, .35), 0 4px 14px rgba(0, 0, 0, .25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 16px;
+    }
+    h1 { font-size: 20px; margin: 0; letter-spacing: -.4px; }
+    h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -.3px; }
+    h3 { font-size: 16px; margin: 0 0 6px; }
+    .roll-badge {
+      background: var(--primary); color: var(--primary-text);
+      padding: 4px 12px; border-radius: 99px; font-weight: 700; font-size: 13px;
+      letter-spacing: .2px;
+    }
+    .spacer { flex: 1; }
+    .hdr-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .pill.cr { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
+    .inl { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--muted); }
+    .inl select { width: auto; margin: 0; padding: 6px 10px; }
+    nav {
+      display: flex; gap: 6px; padding: 8px 20px; overflow-x: auto;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    nav button {
+      border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600;
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+      transition: background .15s, color .15s;
+    }
+    nav button:hover { background: var(--surface-2); color: var(--text); }
+    nav button.on { background: var(--primary); color: var(--primary-text); }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px; }
+    .hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center;
+    }
+    .hero p { margin: 4px 0 0; color: var(--muted); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stat-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 14px; min-width: 110px;
+    }
+    .stat-box small { display: block; color: var(--muted); font-size: 12px; }
+    .stat-box strong { font-size: 18px; }
+    .rec-strip {
+      background: var(--surface); border: 1px solid var(--primary); border-radius: var(--radius);
+      padding: 12px 16px; margin-bottom: 16px;
+    }
+    .rec-strip h3 { font-size: 14px; color: var(--primary); margin-bottom: 8px; }
+    .rec-items { display: flex; flex-wrap: wrap; gap: 8px; }
+    .rec-pill {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; font-size: 13px; cursor: pointer; color: var(--text);
+    }
+    .rec-pill:hover { border-color: var(--primary); }
+    .bar {
+      display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      margin-bottom: 16px; background: var(--surface); border: 1px solid var(--border);
+      padding: 12px; border-radius: var(--radius);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .tag {
+      display: inline-block; border: 1px solid var(--border); background: var(--surface-2);
+      border-radius: 6px; padding: 1px 8px; font-size: 12px; color: var(--muted); font-weight: 600;
+    }
+    .mu { color: var(--muted); margin: 0 0 6px; font-size: 14px; }
+    .cr { color: var(--warn); font-weight: 700; }
+    .ok { color: var(--ok); font-weight: 600; }
+    .fb { color: var(--err); font-weight: 700; }
+    .b {
+      border: 1px solid var(--primary); background: none; color: var(--primary);
+      font: inherit; font-weight: 600; padding: 7px 12px; border-radius: 8px;
+      cursor: pointer; font-size: 14px; transition: background .15s;
+    }
+    .b:hover:not(:disabled) { background: var(--primary-soft); }
+    .b.p { background: var(--primary); color: var(--primary-text); }
+    .b.p:hover:not(:disabled) { background: var(--primary-hover); }
+    .b.sm { padding: 4px 10px; font-size: 13px; }
+    .b.danger { border-color: var(--err); color: var(--err); }
+    .b:disabled { opacity: .48; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--warn); outline-offset: 1px;
+    }
+    .slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      border: 1px solid var(--primary); background: var(--surface-2); color: var(--text);
+      border-radius: 8px; padding: 5px 9px; font: inherit; font-size: 12.5px; cursor: pointer;
+    }
+    .chip:hover { background: var(--primary-soft); }
+    .chip.x { opacity: .55; text-decoration: line-through; border-color: var(--border); }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    input, select {
+      display: block; width: 100%; padding: 8px 10px; margin-top: 4px;
+      border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2);
+      color: var(--text); font: inherit; font-weight: 400;
+    }
+    .tw {
+      overflow-x: auto; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left;
+      white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 14px;
+    }
+    th { background: var(--surface-2); font-size: 12.5px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+    td select { display: inline-block; width: auto; margin: 0; padding: 4px 8px; }
+    .st {
+      padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; display: inline-block;
+    }
+    .st.Booked { color: var(--warn); background: var(--warn-bg); }
+    .st.Completed { color: var(--ok); background: var(--ok-bg); }
+    .st.Cancelled { color: var(--err); background: var(--err-bg); }
+    .bal-card {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .bal { font-size: 36px; font-weight: 800; color: var(--warn); line-height: 1.1; }
+    .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 16px; }
+    .cal-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-bottom: 16px; }
+    .cal-day { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+    .empty {
+      padding: 28px; text-align: center; color: var(--muted);
+      border: 1px dashed var(--border); border-radius: var(--radius); background: var(--surface);
+    }
+    #toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 30px); opacity: 0;
+      max-width: 92vw; padding: 11px 18px; border-radius: 10px; color: #fff; font-weight: 600;
+      pointer-events: none; transition: .2s; z-index: 50; box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #toast.ok { background: #15803d; }
+    #toast.er { background: #b91c1c; }
+    dialog {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 14px; max-width: 420px; width: 92vw; padding: 20px; box-shadow: 0 18px 40px rgba(0, 0, 0, .25);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, .45); }
+    @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">S</div>
+      <h1>SkillSwap</h1>
+      <span class="roll-badge" id="roll">Roll No: 2601040016</span>
+    </div>
+    <span class="spacer"></span>
+    <div class="hdr-controls">
+      <span class="pill cr" id="hdr-bal">10 cr</span>
+      <span class="pill" id="hdr-act">0/3 active</span>
+      <label class="inl">Member
+        <select id="me" aria-label="Switch demo member"></select>
+      </label>
+      <button class="b sm" type="button" data-act="theme" id="theme-btn" title="Toggle dark mode">Theme</button>
+      <button class="b sm danger" type="button" data-act="reset">Reset demo</button>
+    </div>
+  </header>
+  <nav id="nav" aria-label="Main navigation"></nav>
+  <main id="app"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="dlg"></dialog>
+
+  <script>
+    const ROLL = '2601040016';
+    const KEY = 'skillswap_v2_' + ROLL;
+    const THEME_KEY = 'skillswap_theme';
+    const START = 10;
+    const H = 36e5;
+    const CATS = ['Language', 'Programming', 'Music', 'Design', 'Academics'];
+    const LV = ['Beginner', 'Intermediate', 'Advanced'];
+
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    const FD0 = () => ({ title: '', cat: 'Language', lv: 'Beginner', d: '60', c: '3' });
+
+    let S = load();
+    let view = 'market';
+    let F = { q: '', cat: '', lvl: '', sort: '' };
+    let ex = new Set();
+    let pend = [];
+    let FD = FD0();
+    let tt;
+
+    // Theme initialization
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem(THEME_KEY, t);
+      const btn = $('#theme-btn');
+      if (btn) btn.textContent = t === 'dark' ? 'Light' : 'Dark';
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'));
+
+    function load() {
+      try {
+        const d = JSON.parse(localStorage.getItem(KEY));
+        if (d && d.offers && d.ledger && d.bookings && d.members) return d;
+      } catch (e) {}
+      return seed();
+    }
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    }
+
+    function seed() {
+      const n = Date.now();
+      const mk = h => Math.round((n + h * H) / 6e4) * 6e4;
+      let k = 0;
+      const ms = ['Aarav Mehta', 'Meera Iyer', 'Kabir Shah', 'Isha Rao', 'Rohan Das']
+        .map((x, i) => ({ id: 'm' + (i + 1), n: x }));
+
+      const D = [
+        ['Conversational Spanish', 2, 'Language', 0, 60, 2, 18, 4],
+        ['Python for Beginners', 3, 'Programming', 0, 60, 3, 23, 5],
+        ['React Hooks Deep Dive', 4, 'Programming', 2, 60, 5, 19, 4],
+        ['Guitar Chords Basics', 5, 'Music', 0, 30, 1, 9, 2],
+        ['Figma UI Design', 1, 'Design', 1, 60, 3, 22, 5],
+        ['Calculus Problem Solving', 3, 'Academics', 1, 60, 4, 14, 3],
+        ['French Pronunciation', 2, 'Language', 1, 30, 2, 17, 4],
+        ['SQL Query Mastery', 4, 'Programming', 1, 60, 4, 24, 5],
+        ['Piano Sight Reading', 1, 'Music', 2, 60, 5, 9, 2],
+        ['Logo & Branding Basics', 5, 'Design', 0, 30, 2, 12, 3],
+        ['Organic Chemistry Tips', 4, 'Academics', 2, 60, 5, 4, 1],
+        ['Japanese Hiragana Starter', 1, 'Language', 0, 30, 1, 14, 3],
+        ['Public Speaking Confidence', 3, 'Academics', 0, 30, 1, 13, 3]
+      ];
+
+      const offers = D.map((d, i) => {
+        const hs = i === 0 ? [1.5, 6, 30, 55, 100]
+          : i === 1 ? [4, 27, 52, 77, 140]
+          : i === 11 ? [20]
+          : [0, 1, 2, 3].map(j => (i * 17 + j * 37) % 160 + 2);
+        if (i === 2) hs.push(4.5);
+        if (i === 3) hs.push(1.75);
+        return {
+          id: 'o' + (i + 1),
+          title: d[0],
+          m: 'm' + d[1],
+          cat: d[2],
+          lv: LV[d[3]],
+          d: d[4],
+          c: d[5],
+          rs: d[6],
+          rc: d[7],
+          slots: hs.map(h => ({ id: 's' + (++k), t: mk(h), by: null }))
+        };
+      });
+
+      const bk = [], lg = [];
+      const sb = (oi, l, s) => {
+        const o = offers[oi];
+        const id = 'BK-' + (1000 + bk.length);
+        s.by = id;
+        bk.push({ id, o: o.id, s: s.id, l: 'm' + l, t: s.t, e: s.t + o.d * 6e4, c: o.c, st: 'Booked', r: 0 });
+        lg.push({ m: 'm' + l, type: 'booking', amt: -o.c, t: n - 3 * H, b: id, n: o.title });
+      };
+      const ps = (oi, h) => {
+        const s = { id: 's' + (++k), t: mk(h), by: null };
+        offers[oi].slots.push(s);
+        return s;
+      };
+
+      // Seeded past-start sessions for completion/rating tests + 1 fully-booked offer
+      sb(0, 1, ps(0, -2));
+      sb(4, 3, ps(4, -1));
+      sb(11, 4, offers[11].slots[0]);
+
+      return { members: ms, offers, bookings: bk, ledger: lg, seq: 1000 + bk.length, sq: k, me: 'm1' };
+    }
+
+    const mem = id => S.members.find(m => m.id === id);
+    const off = id => S.offers.find(o => o.id === id);
+    const avg = o => o.rc ? o.rs / o.rc : 0;
+    const bal = m => START + S.ledger.filter(l => l.m === m).reduce((a, l) => a + l.amt, 0);
+    const activeCount = m => S.bookings.filter(b => b.l === m && b.st === 'Booked').length;
+    const openS = o => o.slots.filter(s => !s.by && s.t > Date.now());
+    const fmt = t => new Date(t).toLocaleString([], { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+    const st = s => `<span class="st ${s}">${s}</span>`;
+    const tbl = (h, r) => '<div class="tw"><table><thead><tr>' + h.map(x => `<th>${x}</th>`).join('') + '</tr></thead><tbody>' + r.map(x => '<tr>' + x.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+
+    function toast(m, ok) {
+      const e = $('#toast');
+      e.textContent = (ok ? '✓ ' : '⚠ ') + m;
+      e.className = (ok ? 'ok' : 'er') + ' show';
+      clearTimeout(tt);
+      tt = setTimeout(() => e.className = '', 5500);
+    }
+    const bad = m => (toast(m, 0), false);
+
+    /* =========================================================================
+       CORE RULES ENGINE (Single Source of Truth: book / cancel / complete / rate / mkOffer)
+       ========================================================================= */
+    function book(oid, sid) {
+      const o = off(oid);
+      const s = o.slots.find(x => x.id === sid);
+      const now = Date.now();
+      const mine = S.bookings.filter(b => b.l === S.me && b.st === 'Booked');
+
+      if (o.m === S.me) return bad('You cannot book your own offer.');
+      if (s.by) return bad('This slot is already taken. Please choose another slot.');
+      if (s.t <= now) return bad('This slot is in the past and cannot be booked.');
+      if (mine.length >= 3) return bad('Booking limit reached: you already have 3 active bookings. Cancel or complete one first.');
+
+      const e = s.t + o.d * 6e4;
+      const clash = mine.find(b => b.t < e && s.t < b.e);
+      if (clash) return bad(`Time clash: this overlaps your session "${off(clash.o).title}" (${fmt(clash.t)}).`);
+      if (bal(S.me) < o.c) return bad(`Not enough credits: this costs ${o.c} but you have ${bal(S.me)}.`);
+
+      const b = { id: 'BK-' + (S.seq++), o: oid, s: sid, l: S.me, t: s.t, e, c: o.c, st: 'Booked', r: 0 };
+      s.by = b.id;
+      S.bookings.push(b);
+      S.ledger.push({ m: S.me, type: 'booking', amt: -o.c, t: now, b: b.id, n: o.title });
+      save();
+      render();
+
+      $('#dlg').innerHTML = `
+        <h3>Booking Confirmed ✓</h3>
+        <p>Booking ID: <b>${b.id}</b></p>
+        <p><b>${esc(o.title)}</b> with ${esc(mem(o.m).n)}<br>${fmt(b.t)} · ${o.d} min</p>
+        <p>${o.c} credit(s) deducted. New balance: <b>${bal(S.me)} credits</b>.</p>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px">
+          <button class="b p" data-act="close">Done</button>
+        </div>`;
+      $('#dlg').showModal();
+    }
+
+    function cancel(id) {
+      const b = S.bookings.find(x => x.id === id);
+      if (!b || b.l !== S.me) return bad('Booking not found for this member.');
+      if (b.st !== 'Booked') return bad(`Only Booked sessions can be cancelled. This one is ${b.st}.`);
+
+      const rem = b.t - Date.now();
+      if (rem <= 0) return bad('This session has already started, so it can no longer be cancelled.');
+
+      const full = rem >= 2 * H;
+      const ref = full ? b.c : Math.floor(b.c / 2);
+
+      $('#dlg').innerHTML = `
+        <h3>Cancel ${b.id}?</h3>
+        <p>${full ? 'More than 2 hours before start: <b>100% full refund</b>' : 'Less than 2 hours before start: <b>50% refund (rounded down)</b>'}.</p>
+        <p>You will receive <b>${ref}</b> of ${b.c} credit(s), and the slot will reopen.</p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+          <button class="b" data-act="close">Keep Booking</button>
+          <button class="b p" data-act="do-cancel" data-b="${b.id}">Confirm Cancel</button>
+        </div>`;
+      $('#dlg').showModal();
+    }
+
+    function confirmCancel(id) {
+      const b = S.bookings.find(x => x.id === id);
+      if (!b || b.l !== S.me || b.st !== 'Booked') return bad('Unable to cancel booking.');
+      const rem = b.t - Date.now();
+      if (rem <= 0) return bad('This session has already started.');
+      const full = rem >= 2 * H;
+      const ref = full ? b.c : Math.floor(b.c / 2);
+      const o = off(b.o);
+      b.st = 'Cancelled';
+      o.slots.find(s => s.id === b.s).by = null;
+      S.ledger.push({ m: b.l, type: 'refund', amt: ref, t: Date.now(), b: b.id, n: o.title });
+      $('#dlg').close();
+      save();
+      render();
+      toast(`Cancelled ${b.id}. ${ref} credit(s) refunded${full ? ' (full)' : ' (50%, rounded down)'}. Slot reopened.`, 1);
+    }
+
+    function complete(id) {
+      const b = S.bookings.find(x => x.id === id);
+      const o = b && off(b.o);
+      if (!b || o.m !== S.me) return bad('Only the mentor of this offer can complete it.');
+      if (b.st === 'Cancelled') return bad('A cancelled session cannot be marked as completed.');
+      if (b.st === 'Completed') return bad('This session is already completed.');
+      if (Date.now() < b.t) return bad(`Too early: this session starts ${fmt(b.t)}. You can complete it only after it starts.`);
+
+      b.st = 'Completed';
+      S.ledger.push({ m: S.me, type: 'earning', amt: b.c, t: Date.now(), b: b.id, n: o.title });
+      save();
+      render();
+      toast(`${b.id} completed. You earned ${b.c} credit(s).`, 1);
+    }
+
+    function rate(id, n) {
+      const b = S.bookings.find(x => x.id === id);
+      if (!b || b.l !== S.me) return bad('Booking not found for this member.');
+      if (b.st !== 'Completed') return bad('You can rate only Completed sessions.');
+      if (b.r) return bad('You have already rated this session. One rating per session.');
+      if (!(n >= 1 && n <= 5)) return bad('Choose a rating from 1 to 5.');
+
+      const o = off(b.o);
+      o.rs += n;
+      o.rc++;
+      b.r = n;
+      save();
+      render();
+      toast(`Thanks! "${o.title}" now averages ★ ${avg(o).toFixed(1)}.`, 1);
+    }
+
+    function addSlot() {
+      const v = $('#sl').value;
+      const t = new Date(v).getTime();
+      if (!v || isNaN(t)) return bad('Pick a date and time for the slot first.');
+      if (t <= Date.now()) return bad('A slot must start in the future.');
+      if (pend.includes(t)) return bad('That slot is already added.');
+      pend.push(t);
+      render();
+    }
+
+    function mkOffer() {
+      const t = FD.title.trim();
+      const c = Number(FD.c);
+      const d = Number(FD.d);
+      if (t.length < 3) return bad('Enter a title of at least 3 characters.');
+      if (!CATS.includes(FD.cat) || !LV.includes(FD.lv)) return bad('Choose a valid category and level.');
+      if (![30, 60].includes(d)) return bad('Duration must be 30 or 60 minutes.');
+      if (!Number.isInteger(c) || c < 1 || c > 5) return bad('Credit cost must be a whole number from 1 to 5.');
+      if (!pend.length) return bad('Add at least one time slot before publishing.');
+
+      const P = [...pend].sort((a, b) => a - b);
+      for (let i = 1; i < P.length; i++) {
+        if (P[i] < P[i - 1] + d * 6e4) return bad(`Two slots overlap. Keep slots at least ${d} minutes apart.`);
+      }
+      S.offers.push({
+        id: 'o' + (S.offers.length + 1),
+        title: t, m: S.me, cat: FD.cat, lv: FD.lv, d, c, rs: 0, rc: 0,
+        slots: P.map(x => ({ id: 's' + (++S.sq), t: x, by: null }))
+      });
+      pend = [];
+      FD = FD0();
+      save();
+      render();
+      toast(`Offer "${t}" published with ${P.length} slot(s).`, 1);
+    }
+
+    /* =========================================================================
+       VIEWS
+       ========================================================================= */
+    const opt = (A, v) => A.map(x => `<option${x == v ? ' selected' : ''}>${x}</option>`).join('');
+
+    function recommendationsHTML() {
+      const bookedCats = [...new Set(S.bookings.filter(b => b.l === S.me).map(b => off(b.o).cat))];
+      if (!bookedCats.length) return '';
+      const recs = S.offers.filter(o => o.m !== S.me && openS(o).length > 0 && bookedCats.includes(o.cat)).slice(0, 3);
+      if (!recs.length) return '';
+      return `<div class="rec-strip">
+        <h3>Recommended for you (based on ${bookedCats.join(', ')})</h3>
+        <div class="rec-items">${recs.map(o => `<button class="rec-pill" data-act="focus" data-o="${esc(o.title)}">${esc(o.title)} · ${o.c} cr · ★ ${avg(o).toFixed(1)}</button>`).join('')}</div>
+      </div>`;
+    }
+
+    function marketHTML() {
+      return `
+        <section class="hero">
+          <div>
+            <h2>Teach an hour. Learn an hour.</h2>
+            <p>Peer Skill Exchange &amp; Time-Credit Platform · Roll No: <b>${esc(ROLL)}</b></p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box"><small>Your Balance</small><strong class="cr">${bal(S.me)} credits</strong></div>
+            <div class="stat-box"><small>Active Bookings</small><strong>${activeCount(S.me)} / 3</strong></div>
+            <div class="stat-box"><small>Total Offers</small><strong>${S.offers.length}</strong></div>
+          </div>
+        </section>
+        ${recommendationsHTML()}
+        <div class="bar">
+          <label>Search<input id="q" value="${esc(F.q)}" placeholder="Title or mentor..."></label>
+          <label>Category<select id="cat"><option value="">All categories</option>${opt(CATS, F.cat)}</select></label>
+          <label>Level<select id="lvl"><option value="">All levels</option>${opt(LV, F.lvl)}</select></label>
+          <label>Sort by<select id="srt">${[['', 'Default'], ['cl', 'Cost: low to high'], ['ch', 'Cost: high to low'], ['rh', 'Rating: high to low'], ['rl', 'Rating: low to high']].map(([v, l]) => `<option value="${v}"${F.sort === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+        </div>
+        <div id="list" class="grid"></div>`;
+    }
+
+    function list() {
+      const q = F.q.trim().toLowerCase();
+      const L = S.offers.filter(o =>
+        (!q || o.title.toLowerCase().includes(q) || mem(o.m).n.toLowerCase().includes(q)) &&
+        (!F.cat || o.cat === F.cat) &&
+        (!F.lvl || o.lv === F.lvl)
+      );
+      const sorters = { cl: (a, b) => a.c - b.c, ch: (a, b) => b.c - a.c, rh: (a, b) => avg(b) - avg(a), rl: (a, b) => avg(a) - avg(b) };
+      if (sorters[F.sort]) L.sort(sorters[F.sort]);
+      $('#list').innerHTML = L.length
+        ? L.map(card).join('')
+        : '<p class="empty" style="grid-column:1/-1">No offers match your search and filters. Try clearing one.</p>';
+    }
+
+    function card(o) {
+      const op = openS(o).length;
+      const now = Date.now();
+      const x = ex.has(o.id);
+      const mine = o.m === S.me;
+      const sl = [...o.slots].sort((a, b) => a.t - b.t).map(s => {
+        const z = s.by ? ' · taken' : s.t <= now ? ' · past' : '';
+        return `<button class="chip${z ? ' x' : ''}" data-act="book" data-o="${o.id}" data-s="${s.id}">${fmt(s.t)}${z}</button>`;
+      }).join('');
+      return `
+        <article class="card">
+          <div class="tags"><span class="tag">${o.cat}</span><span class="tag">${o.lv}</span><span class="tag">${o.d} min</span></div>
+          <h3>${esc(o.title)}</h3>
+          <p class="mu">by ${esc(mem(o.m).n)}${mine ? ' <b>(you)</b>' : ''}</p>
+          <p style="margin:6px 0 10px">
+            <span class="cr">${o.c} credit${o.c > 1 ? 's' : ''}</span> ·
+            ★ ${o.rc ? avg(o).toFixed(1) : '–'} <span class="mu">(${o.rc})</span> ·
+            ${op ? `<span class="ok">${op} open slot${op > 1 ? 's' : ''}</span>` : '<span class="fb">Fully Booked</span>'}
+          </p>
+          <div style="margin-top:auto">
+            ${op ? `<button class="b" data-act="tog" data-o="${o.id}">${x ? 'Hide slots' : 'Choose a slot'}</button>` : '<button class="b" disabled>Fully Booked</button>'}
+            ${x && op ? `<div class="slots">${sl}</div>` : ''}
+          </div>
+        </article>`;
+    }
+
+    function walletHTML() {
+      let r = START;
+      const rows = S.ledger.filter(l => l.m === S.me).sort((a, b) => a.t - b.t).map(l => ({ ...l, r: r += l.amt })).reverse();
+      return `
+        <h2>Credit Wallet</h2>
+        <div class="card bal-card">
+          <div>
+            <p class="mu">Current balance for <b>${esc(mem(S.me).n)}</b></p>
+            <div class="bal">${bal(S.me)} credits</div>
+            <p class="mu" style="margin-top:6px">Starting ${START} + ledger sum (${r - START >= 0 ? '+' : ''}${r - START}) = ${r} ✓ reconciled</p>
+          </div>
+          ${rows.length ? '<button class="b" data-act="csv">Export CSV</button>' : ''}
+        </div>` +
+        (rows.length
+          ? tbl(['Date', 'Type', 'Amount', 'Session', 'Balance after'], rows.map(l => [
+              fmt(l.t), l.type, `<b class="${l.amt < 0 ? 'fb' : 'ok'}">${l.amt > 0 ? '+' : ''}${l.amt}</b>`, `${l.b} · ${esc(l.n)}`, l.r
+            ]))
+          : '<p class="empty">No transactions yet. Book a session to see your ledger fill up.</p>');
+    }
+
+    function exportCSV() {
+      let r = START;
+      const rows = S.ledger.filter(l => l.m === S.me).sort((a, b) => a.t - b.t).map(l => ({ ...l, r: r += l.amt }));
+      const csv = [['Date', 'Type', 'Amount', 'Booking ID', 'Skill', 'Balance After'].join(',')]
+        .concat(rows.map(l => [`"${fmt(l.t)}"`, l.type, l.amt, l.b, `"${l.n.replace(/"/g, '""')}"`, l.r].join(',')))
+        .join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = `skillswap-ledger-${S.me}.csv`;
+      a.click();
+      toast('Ledger exported as CSV.', 1);
+    }
+
+    function acts(b) {
+      return (b.st !== 'Cancelled' ? `<button class="b sm" data-act="cancel" data-b="${b.id}">Cancel</button> ` : '') +
+        (b.st === 'Completed'
+          ? (b.r ? `<span class="ok">Rated ★ ${b.r}</span>` : `<select id="r-${b.id}" aria-label="Rating for ${b.id}">${[5, 4, 3, 2, 1].map(n => `<option>${n}</option>`).join('')}</select> <button class="b sm p" data-act="rate" data-b="${b.id}">Rate</button>`)
+          : '');
+    }
+
+    function sessHTML() {
+      const B = S.bookings.filter(b => b.l === S.me).sort((a, b) => b.t - a.t);
+      const upcoming = B.filter(b => b.st === 'Booked' && b.t > Date.now()).sort((a, b) => a.t - b.t);
+      const cal = upcoming.length
+        ? `<h3>Upcoming Schedule</h3><div class="cal-grid">${upcoming.map(b => `<div class="cal-day"><strong>${fmt(b.t)}</strong><div class="mu" style="margin-top:4px">${esc(off(b.o).title)}</div><small>with ${esc(mem(off(b.o).m).n)} · ${b.id}</small></div>`).join('')}</div>`
+        : '';
+      return `
+        <h2>My Sessions</h2>
+        <p class="mu">Active bookings: <b>${B.filter(b => b.st === 'Booked').length} of 3</b>. Cancel 2+ hours ahead for a full refund, later for 50% (rounded down).</p>
+        ${cal}` +
+        (B.length
+          ? tbl(['Booking ID', 'Skill', 'Mentor', 'Time', 'Credits', 'Status', 'Actions'], B.map(b => {
+              const o = off(b.o);
+              return [b.id, esc(o.title), esc(mem(o.m).n), fmt(b.t), b.c, st(b.st), acts(b)];
+            }))
+          : '<p class="empty">No sessions yet. Open the Marketplace and pick a slot to book your first one.</p>');
+    }
+
+    function deskHTML() {
+      const mine = S.offers.filter(o => o.m === S.me);
+      const ids = mine.map(o => o.id);
+      const B = S.bookings.filter(b => ids.includes(b.o)).sort((a, b) => a.t - b.t);
+      return `
+        <h2>Mentor Desk</h2>
+        <div class="two">
+          <div class="card" id="of">
+            <h3>Create an offer</h3>
+            <label>Title<input name="title" maxlength="60" value="${esc(FD.title)}" placeholder="e.g. Data Structures Mock Interview"></label>
+            <label>Category<select name="cat">${opt(CATS, FD.cat)}</select></label>
+            <label>Level<select name="lv">${opt(LV, FD.lv)}</select></label>
+            <label>Duration (minutes)<select name="d">${opt([30, 60], FD.d)}</select></label>
+            <label>Credit cost (1 to 5)<input name="c" type="number" min="1" max="5" value="${esc(FD.c)}"></label>
+            <label>Add time slot<input id="sl" type="datetime-local"></label>
+            <button class="b" type="button" data-act="addsl">+ Add slot</button>
+            <div class="slots" style="margin-bottom:12px">
+              ${pend.length ? pend.map((t, i) => `<button class="chip" type="button" data-act="rmsl" data-i="${i}" title="Remove slot">${fmt(t)} ✕</button>`).join('') : '<span class="mu">No slots added yet.</span>'}
+            </div>
+            <button class="b p" type="button" data-act="mk">Publish offer</button>
+          </div>
+          <div class="card">
+            <h3>Your offers (${mine.length})</h3>
+            ${mine.length
+              ? '<ul style="padding-left:18px;margin:8px 0">' + mine.map(o => `<li style="margin-bottom:6px"><b>${esc(o.title)}</b> · ${o.lv} · ${o.d} min · ${o.c} cr · <span class="ok">${openS(o).length} of ${o.slots.length} open</span></li>`).join('') + '</ul>'
+              : '<p class="empty">You have no offers yet. Create one on the left.</p>'}
+          </div>
+        </div>
+        <h3>Bookings on your offers (sorted by start time)</h3>` +
+        (B.length
+          ? tbl(['Booking ID', 'Skill', 'Learner', 'Start', 'Credits', 'Status', 'Action'], B.map(b => [
+              b.id, esc(off(b.o).title), esc(mem(b.l).n), fmt(b.t), b.c, st(b.st),
+              b.st === 'Completed' ? '<span class="ok">Paid ✓</span>' : `<button class="b sm" data-act="complete" data-b="${b.id}">Mark completed</button>`
+            ]))
+          : '<p class="empty">No bookings on your offers yet.</p>');
+    }
+
+    function leadersHTML() {
+      const board = S.members.map(m => {
+        const myOffers = S.offers.filter(o => o.m === m.id);
+        const ids = myOffers.map(o => o.id);
+        const completed = S.bookings.filter(b => ids.includes(b.o) && b.st === 'Completed').length;
+        const rs = myOffers.reduce((a, o) => a + o.rs, 0);
+        const rc = myOffers.reduce((a, o) => a + o.rc, 0);
+        return { name: m.n, completed, avg: rc ? (rs / rc).toFixed(1) : '–', offers: myOffers.length, earned: S.ledger.filter(l => l.m === m.id && l.type === 'earning').reduce((a, l) => a + l.amt, 0) };
+      }).sort((a, b) => b.completed - a.completed || b.earned - a.earned);
+      return `
+        <h2>Mentor Leaderboard</h2>
+        <p class="mu">Ranked by completed teaching sessions and credits earned.</p>
+        ${tbl(['Rank', 'Mentor', 'Completed Sessions', 'Credits Earned', 'Avg Rating', 'Offers'], board.map((x, i) => ['#' + (i + 1), esc(x.name), x.completed, x.earned + ' cr', '★ ' + x.avg, x.offers]))}`;
+    }
+
+    function render() {
+      $('#roll').textContent = 'Roll No: ' + ROLL;
+      document.title = 'SkillSwap · ' + ROLL;
+      $('#hdr-bal').textContent = bal(S.me) + ' cr';
+      $('#hdr-act').textContent = activeCount(S.me) + '/3 active';
+      $('#me').innerHTML = S.members.map(m => `<option value="${m.id}"${m.id === S.me ? ' selected' : ''}>${esc(m.n)} · ${bal(m.id)} cr</option>`).join('');
+      $('#nav').innerHTML = [
+        ['market', 'Marketplace'],
+        ['wallet', 'Credit Wallet'],
+        ['sess', 'My Sessions'],
+        ['desk', 'Mentor Desk'],
+        ['leaders', 'Leaderboard']
+      ].map(([v, l]) => `<button data-v="${v}" class="${v === view ? 'on' : ''}">${l}</button>`).join('');
+      $('#app').innerHTML = { market: marketHTML, wallet: walletHTML, sess: sessHTML, desk: deskHTML, leaders: leadersHTML }[view]();
+      if (view === 'market') list();
+    }
+
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-act],[data-v]');
+      if (!t) return;
+      const d = t.dataset;
+      if (d.v) { view = d.v; render(); return; }
+      switch (d.act) {
+        case 'tog': ex.has(d.o) ? ex.delete(d.o) : ex.add(d.o); list(); break;
+        case 'book': book(d.o, d.s); break;
+        case 'cancel': cancel(d.b); break;
+        case 'do-cancel': confirmCancel(d.b); break;
+        case 'rate': rate(d.b, +$('#r-' + d.b).value); break;
+        case 'complete': complete(d.b); break;
+        case 'addsl': addSlot(); break;
+        case 'rmsl': pend.splice(+d.i, 1); render(); break;
+        case 'mk': mkOffer(); break;
+        case 'csv': exportCSV(); break;
+        case 'focus': F.q = d.o; render(); break;
+        case 'theme': applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); break;
+        case 'close': $('#dlg').close(); break;
+        case 'reset':
+          $('#dlg').innerHTML = `
+            <h3>Reset Demo Data?</h3>
+            <p>This restores all 5 members, 13 offers, bookings, and ledgers to the starting state.</p>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+              <button class="b" data-act="close">Cancel</button>
+              <button class="b p" data-act="do-reset">Reset</button>
+            </div>`;
+          $('#dlg').showModal();
+          break;
+        case 'do-reset':
+          S = seed(); FD = FD0(); pend = []; ex.clear();
+          $('#dlg').close();
+          save(); render(); toast('Demo data reset.', 1);
+          break;
+      }
+    });
+
+    document.addEventListener('input', e => {
+      const t = e.target;
+      if (t.id === 'q') F.q = t.value;
+      else if (t.id === 'cat') F.cat = t.value;
+      else if (t.id === 'lvl') F.lvl = t.value;
+      else if (t.id === 'srt') F.sort = t.value;
+      else if (t.closest('#of') && t.name) FD[t.name] = t.value;
+      else return;
+      if (view === 'market') list();
+    });
+
+    $('#me').addEventListener('change', e => { S.me = e.target.value; save(); render(); });
+    if (!mem(S.me)) S.me = 'm1';
+    save();
+    render();
+  </script>
+</body>
+</html>
